@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Hospital Desk Mockup</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Division: header | left list | center | right panel | bottom activity log.
+   Each role sees only its own work. Palette: calm clinical teal on cool neutrals. */
+:root {
+  --bg: #F6F8FA; --surface: #FFFFFF; --surface-2: #F1F5F9; --line: #E2E8F0;
+  --text: #0F172A; --muted: #64748B;
+  --primary: #0F766E; --primary-ink: #FFFFFF; --primary-soft: #E6F4F2;
+  --success: #15803D; --success-soft: #DCFCE7;
+  --warning: #B45309; --warning-soft: #FEF3C7;
+  --danger: #B91C1C; --danger-soft: #FEE2E2;
+  --info: #1D4ED8; --info-soft: #DBEAFE;
+  --shadow: 0 8px 24px rgba(15, 23, 42, .10);
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1116; --surface: #161B22; --surface-2: #1C232C; --line: #2A323D;
+    --text: #E6EDF3; --muted: #8B949E;
+    --primary: #2DD4BF; --primary-ink: #042F2B; --primary-soft: #113B37;
+    --success: #4ADE80; --success-soft: #123A24;
+    --warning: #FBBF24; --warning-soft: #3D2F0C;
+    --danger: #F87171; --danger-soft: #3F1D1D;
+    --info: #60A5FA; --info-soft: #172B4D;
+    --shadow: 0 8px 24px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1116; --surface: #161B22; --surface-2: #1C232C; --line: #2A323D;
+  --text: #E6EDF3; --muted: #8B949E;
+  --primary: #2DD4BF; --primary-ink: #042F2B; --primary-soft: #113B37;
+  --success: #4ADE80; --success-soft: #123A24;
+  --warning: #FBBF24; --warning-soft: #3D2F0C;
+  --danger: #F87171; --danger-soft: #3F1D1D;
+  --info: #60A5FA; --info-soft: #172B4D;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 14px; line-height: 1.5; min-height: 100vh;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: 12px; padding-bottom: 12px;
+}
+h1, h2 { font-family: var(--font-head); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: 22px; }
+h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button:disabled, select:disabled { opacity: .45; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* Header */
+.header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand .mark { width: 36px; height: 36px; border-radius: 10px; background: var(--primary); color: var(--primary-ink); display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; }
+.brand .name { font-family: var(--font-head); font-weight: 700; font-size: 18px; line-height: 1.1; }
+.brand .name span { color: var(--primary); }
+.brand .sub { color: var(--muted); font-size: 12px; }
+.divider { width: 1px; align-self: stretch; background: var(--line); }
+.label-small { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.spacer { flex: 1; }
+.select, .input { height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); padding: 0 10px; min-width: 0; }
+.icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: grid; place-items: center; color: var(--muted); }
+.bell { position: relative; }
+.bell-badge { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+.seg button { height: 34px; padding: 0 12px; border: 0; background: transparent; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); }
+
+/* Workspace */
+.workspace { display: grid; grid-template-columns: 300px minmax(0, 1fr) 340px; gap: 12px; margin-top: 12px; align-items: stretch; }
+.workspace.solo { grid-template-columns: minmax(0, 1fr); }
+.workspace.swap #right-pane { order: 2; }
+.workspace.swap #center-pane { order: 3; }
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; min-width: 0; }
+.pane-head { padding: 14px 16px 10px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn { height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 13px; transition: transform .12s, border-color .15s; white-space: nowrap; }
+.btn:hover { border-color: var(--muted); }
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+.btn.sm { height: 30px; padding: 0 10px; font-size: 12px; }
+.btn.ghost { background: transparent; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 12px; font-weight: 600; }
+.chip[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Left list */
+.list { overflow-y: auto; padding: 6px; display: grid; gap: 2px; max-height: 620px; }
+.item { width: 100%; text-align: left; border: 1px solid transparent; background: none; border-radius: 10px; padding: 10px; cursor: pointer; display: grid; grid-template-columns: 10px 1fr auto; gap: 10px; align-items: center; transition: background .15s, border-color .15s; }
+.item:hover { background: var(--surface-2); }
+.item[aria-selected="true"] { background: var(--primary-soft); border-color: var(--primary); }
+.item .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.item .title { font-weight: 600; }
+.item .meta { font-size: 12px; color: var(--muted); }
+.item .time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dot.waiting { background: var(--warning); } .dot.with { background: var(--info); } .dot.done { background: var(--success); }
+.empty { color: var(--muted); padding: 24px 16px; text-align: center; font-size: 13px; }
+
+/* Center */
+.chart-pane { position: relative; height: 720px; }
+.canvas-head { padding: 12px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.canvas-head .title { margin-right: auto; min-width: 0; }
+.canvas-head .sub { color: var(--muted); font-size: 12px; }
+.canvas { padding: 16px; overflow: hidden; flex: 1; min-height: 0; }
+.canvas.plain { overflow: auto; }
+.chart { position: relative; margin-left: 56px; min-width: 0; }
+.hline { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--line); }
+.hlabel { position: absolute; left: -56px; width: 46px; text-align: right; font-size: 12px; color: var(--muted); transform: translateY(-50%); font-variant-numeric: tabular-nums; }
+.block { position: absolute; left: 8px; right: 8px; border-radius: 8px; padding: 6px 10px; overflow: hidden; background: var(--surface-2); border-left: 3px solid var(--primary); text-align: left; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; align-content: center; column-gap: 8px; font-size: 13px; border-top: 0; border-right: 0; border-bottom: 0; color: var(--text); }
+.block strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.block small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.block.surgery { border-left-color: var(--danger); background: var(--danger-soft); }
+.block.ward { border-left-color: var(--info); background: var(--info-soft); }
+.block.meeting { border-left-color: var(--warning); background: var(--warning-soft); }
+.block.other { border-left-color: var(--muted); }
+.block.waiting { border-left-color: var(--warning); }
+.block.done { border-left-color: var(--success); }
+.block.conflict { outline: 2px solid var(--danger); outline-offset: -2px; }
+.block .tag { display: none; }
+
+.doc-list { display: grid; gap: 12px; }
+.doc-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+.slot-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.slot-btn { height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.slot-btn:hover { border-color: var(--primary); color: var(--primary); }
+.section-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 4px 0 8px; }
+
+.tbl-wrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; min-width: 480px; }
+.tbl th, .tbl td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.tbl td.r, .tbl th.r { text-align: right; }
+.tbl tfoot td { font-weight: 700; border-bottom: 0; }
+
+/* Pills */
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill.waiting, .pill.partly, .pill.expiring, .pill.requested { background: var(--warning-soft); color: var(--warning); }
+.pill.with, .pill.info { background: var(--info-soft); color: var(--info); }
+.pill.done, .pill.paid, .pill.ok { background: var(--success-soft); color: var(--success); }
+.pill.low, .pill.unpaid { background: var(--danger-soft); color: var(--danger); }
+.pill.scheduled, .pill.unbooked { background: var(--surface-2); color: var(--muted); }
+
+/* Right panel */
+.record { padding: 16px; display: grid; gap: 14px; align-content: start; overflow-y: auto; max-height: 720px; }
+.kv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin: 0; }
+.kv div { font-size: 13px; }
+.kv dt { color: var(--muted); font-size: 12px; }
+.kv dd { margin: 0; font-weight: 600; }
+.day { display: grid; gap: 8px; }
+.day-head { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding-top: 4px; }
+.entry { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; animation: rise .25s ease-out; }
+.entry.flash { background: var(--primary-soft); }
+.entry .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.entry .by { font-size: 12px; color: var(--muted); }
+.entry p { margin: 0; font-size: 13px; }
+
+/* Notification panel */
+.req-pop { position: fixed; right: 16px; top: 72px; width: min(360px, calc(100% - 32px)); z-index: 50; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; display: grid; gap: 6px; animation: rise .2s ease-out; }
+.req-pop .actions { margin-top: 6px; }
+.ai { border: 1px solid var(--line); border-left: 3px solid var(--info); background: var(--info-soft); border-radius: 10px; padding: 12px; font-size: 13px; }
+.ai .tag { font-size: 11px; font-weight: 700; color: var(--info); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+
+/* Bottom log */
+.log { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.log-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.log-table { overflow-x: auto; max-height: 220px; overflow-y: auto; }
+.log-table table { width: 100%; border-collapse: collapse; min-width: 620px; }
+.log-table th, .log-table td { text-align: left; padding: 9px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; font-size: 13px; }
+.log-table th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--surface); }
+.log-table tr.flash { animation: flash .8s ease-out; }
+
+/* Toasts */
+.toasts { position: fixed; bottom: max(16px, env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); display: grid; gap: 8px; z-index: 60; width: min(440px, calc(100% - 32px)); }
+.toast { background: var(--text); color: var(--bg); border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: var(--shadow); animation: rise .2s ease-out; }
+.toast button { background: none; border: 0; color: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+
+/* Dialogs */
+dialog { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); padding: 22px; width: min(440px, calc(100% - 32px)); box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(15, 23, 42, .4); }
+dialog[open] { animation: rise .2s ease-out; }
+.form { display: grid; gap: 12px; }
+.form label { font-size: 13px; font-weight: 600; display: grid; gap: 6px; }
+.form .select, .form .input { width: 100%; }
+.form textarea { min-height: 84px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); padding: 8px 10px; resize: vertical; }
+.form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes flash { 0% { background: var(--primary-soft); } 100% { background: transparent; } }
+@media (max-width: 1180px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .chart-pane { grid-column: 1 / -1; }
+  .workspace.solo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .divider { display: none; }
+  .kv { grid-template-columns: 1fr; }
+  .chart-pane { height: auto; }
+  .canvas { min-height: 600px; }
+  .form .row2 { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">H+</div>
+    <div>
+      <div class="name">Hospital<span>Desk</span></div>
+      <div class="sub">Clinical workspace</div>
+    </div>
+  </div>
+  <div class="divider" aria-hidden="true"></div>
+  <div>
+    <div class="label-small" id="role-label">Signed in as</div>
+    <select class="select" id="role" aria-labelledby="role-label">
+      <option value="doctor">Doctor</option>
+      <option value="receptionist">Receptionist</option>
+      <option value="pharmacist">Pharmacist</option>
+      <option value="billing">Billing</option>
+      <option value="admin">Admin</option>
+    </select>
+  </div>
+  <div class="spacer"></div>
+  <div id="view-wrap">
+    <div class="label-small">Show</div>
+    <div class="seg" role="group" aria-label="Center view" id="view"></div>
+  </div>
+  <button class="icon-btn bell" id="bell" aria-label="Notifications" aria-expanded="false" aria-controls="req-pop">&#128276;<span class="bell-badge" id="bell-n" hidden></span></button>
+  <button class="icon-btn" id="theme" aria-label="Toggle dark theme" title="Toggle theme">&#9680;</button>
+</header>
+
+<div class="req-pop" id="req-pop" aria-live="polite" hidden></div>
+
+<main class="workspace" id="ws">
+  <!-- Left: patients -->
+  <section class="pane" id="left-pane" aria-labelledby="left-h">
+    <div class="pane-head">
+      <div class="row-between">
+        <div><h2 id="left-h">Patients</h2><span class="muted" style="font-size:12px" id="left-meta"></span></div>
+        <button class="btn sm primary" id="new-pt">+ New patient</button>
+      </div>
+      <input class="input" id="q" type="search" placeholder="Search by name or ID" aria-label="Search patients" autocomplete="off" style="width:100%">
+      <div class="chips" id="pchips" role="group" aria-label="Patient status">
+        <button class="chip" aria-pressed="true" data-f="all">All</button>
+        <button class="chip" aria-pressed="false" data-f="waiting">Waiting</button>
+        <button class="chip" aria-pressed="false" data-f="with">With doctor</button>
+        <button class="chip" aria-pressed="false" data-f="done">Done</button>
+      </div>
+    </div>
+    <div class="list" id="list" role="listbox" aria-label="Patients"></div>
+  </section>
+
+  <!-- Center: work chart, doctors and booking, pharmacy, billing -->
+  <section class="pane chart-pane" id="center-pane" aria-labelledby="canvas-h">
+    <div class="canvas-head">
+      <div class="title">
+        <h2 id="canvas-h" data-title></h2>
+        <div class="sub" data-sub></div>
+      </div>
+      <div id="doc-wrap">
+        <div class="label-small">Doctor</div>
+        <select class="select" id="doc-sel" aria-label="Doctor"></select>
+      </div>
+      <div id="len-wrap">
+        <div class="label-small">Appointment length</div>
+        <select class="select" id="appt-len" aria-label="Appointment length">
+          <option value="15">15 min</option>
+          <option value="20">20 min</option>
+          <option value="30" selected>30 min</option>
+          <option value="45">45 min</option>
+          <option value="60">60 min</option>
+        </select>
+      </div>
+      <button class="btn primary" id="add-block">+ Add to chart</button>
+      <button class="btn primary" id="new-appt">+ New appointment</button>
+    </div>
+    <div class="canvas" id="canvas"></div>
+  </section>
+
+  <!-- Right: patient record (doctor, admin) or patient information (receptionist) -->
+  <aside class="pane" id="right-pane" aria-labelledby="rec-h">
+    <div class="pane-head"><div class="row-between"><h2 id="rec-h">Patient record</h2><span class="pill" id="rec-pill" hidden></span></div></div>
+    <div class="record" id="record"></div>
+  </aside>
+</main>
+
+<!-- Bottom: activity log -->
+<section class="log" aria-labelledby="log-h">
+  <div class="log-head">
+    <h2 id="log-h">Activity</h2>
+    <div class="spacer"></div>
+    <select class="select" id="log-filter" aria-label="Filter activity">
+      <option value="all">All events</option>
+      <option value="record">Records</option>
+      <option value="chart">Work chart</option>
+      <option value="meeting">Meetings</option>
+      <option value="patient">Patients and bookings</option>
+      <option value="billing">Billing</option>
+    </select>
+  </div>
+  <div class="log-table">
+    <table>
+      <thead><tr><th>Time</th><th>Who</th><th>Event</th><th>Detail</th><th>Status</th></tr></thead>
+      <tbody id="log"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Doctor: add a record entry -->
+<dialog id="rec-dialog" aria-labelledby="rec-dlg-title">
+  <form method="dialog" class="form" id="rec-form">
+    <h2 id="rec-dlg-title">Add to record</h2>
+    <div class="muted" style="font-size:13px" id="rec-for"></div>
+    <div class="row2">
+      <label>Date <input class="input" type="date" id="r-date" required value="2026-12-01"></label>
+      <label>Type
+        <select class="select" id="r-cat">
+          <option>Diagnostic report</option>
+          <option>Prescription</option>
+          <option>X-ray</option>
+          <option>CT scan</option>
+          <option>MRI</option>
+          <option>Ultrasound</option>
+          <option>Lab result</option>
+          <option>Other</option>
+        </select>
+      </label>
+    </div>
+    <label>Title <input class="input" id="r-title" required placeholder="e.g. Chest X-ray, Amlodipine 5 mg"></label>
+    <label>Details <textarea id="r-detail" placeholder="Findings, dose, instructions"></textarea></label>
+    <div class="actions" style="justify-content:flex-end">
+      <button class="btn ghost" type="submit" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" type="submit" value="save">Save entry</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Doctor: add a work chart block -->
+<dialog id="blk-dialog" aria-labelledby="blk-title">
+  <form method="dialog" class="form" id="blk-form">
+    <h2 id="blk-title">Add to work chart</h2>
+    <label>Activity
+      <select class="select" id="k-kind">
+        <option>Surgery</option>
+        <option>Ward round</option>
+        <option>Meeting</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <label>Title <input class="input" id="k-title" required placeholder="e.g. Knee arthroscopy, OR 3"></label>
+    <div class="row2">
+      <label>Start <select class="select" id="k-start"></select></label>
+      <label>Length
+        <select class="select" id="k-mins">
+          <option value="30">30 min</option>
+          <option value="60" selected>1 hour</option>
+          <option value="90">1.5 hours</option>
+          <option value="120">2 hours</option>
+          <option value="180">3 hours</option>
+        </select>
+      </label>
+    </div>
+    <div class="actions" style="justify-content:flex-end">
+      <button class="btn ghost" type="submit" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" type="submit" value="save">Add</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Receptionist: register a new patient -->
+<dialog id="pt-dialog" aria-labelledby="pt-title">
+  <form method="dialog" class="form" id="pt-form">
+    <h2 id="pt-title">Register new patient</h2>
+    <label>Full name <input class="input" id="p-name" required placeholder="Full name"></label>
+    <div class="row2">
+      <label>Age <input class="input" id="p-age" type="number" min="0" max="120" required></label>
+      <label>Phone <input class="input" id="p-phone" type="tel" placeholder="555-0000"></label>
+    </div>
+    <label>Allergies
+      <select class="select" id="p-allergy">
+        <option>None known</option>
+        <option>Penicillin</option>
+        <option>Latex</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <div class="actions" style="justify-content:flex-end">
+      <button class="btn ghost" type="submit" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" type="submit" value="save">Register</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Receptionist: create an appointment -->
+<dialog id="appt-dialog" aria-labelledby="appt-title">
+  <form method="dialog" class="form" id="appt-form">
+    <h2 id="appt-title">New appointment</h2>
+    <label>Patient <select class="select" id="a-patient"></select></label>
+    <div class="row2">
+      <label>Doctor <select class="select" id="a-doctor"></select></label>
+      <label>Free time <select class="select" id="a-time"></select></label>
+    </div>
+    <div class="actions" style="justify-content:flex-end">
+      <button class="btn ghost" type="submit" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" type="submit" value="save">Book</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = n => String(n).padStart(2, "0");
+  const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  const fromMin = m => pad(Math.floor(m / 60)) + ":" + pad(m % 60);
+  const dayLabel = iso => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const weekdayLabel = () => new Date("2026-12-01T00:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  const nowHHMM = () => new Date().toTimeString().slice(0, 5);
+  const money = n => "$" + n.toLocaleString("en-US");
+
+  // Synthetic demo data only
+  const DAY = "2026-12-01";
+  const ME = 0;
+  const doctors = ["Dr. Chen", "Dr. Patel", "Dr. Novak"];
+  const depts = ["Cardiology", "General", "Orthopedics"];
+  const S = 480, E = 900; // chart from 08:00 to 15:00
+  const STATUS = { waiting: "Waiting", with: "With doctor", done: "Done", scheduled: "Scheduled", unbooked: "Not booked" };
+
+  // What each role sees
+  const ROLES = {
+    doctor:       { views: ["chart"],                     left: true,  right: true, rightMode: "record", bell: true,  newPatient: false, actor: "Dr. Chen" },
+    receptionist: { views: ["doctors"],                   left: true,  right: true, rightMode: "info",   bell: false, newPatient: true,  actor: "Ruth Adeyemi" },
+    admin:        { views: ["chart", "pharmacy", "billing"], left: true, right: true, rightMode: "record", bell: false, newPatient: true, actor: "Admin" },
+    billing:      { views: ["billing"],                   left: false, right: false, bell: false, newPatient: false, actor: "Mei Lin" },
+    pharmacist:   { views: ["pharmacy"],                  left: false, right: false, bell: false, newPatient: false, actor: "Tomas Berg" }
+  };
+  const VIEW_LABEL = { chart: "Work chart", doctors: "Doctors and booking", pharmacy: "Pharmacy", billing: "Billing charges" };
+
+  const patients = [
+    { id: "P-1042", name: "Lena Morales", age: 54, doc: 0, start: "09:00", status: "waiting", phone: "555-0142", allergy: "Penicillin",
+      records: [
+        { date: "2026-12-01", cat: "Diagnostic report", title: "Blood pressure review", detail: "BP 148/92 today. Continue monitoring at home.", by: "Dr. Chen" },
+        { date: "2026-11-12", cat: "Prescription", title: "Amlodipine 5 mg", detail: "1 tablet daily for 30 days.", by: "Dr. Chen" },
+        { date: "2026-10-02", cat: "X-ray", title: "Chest X-ray", detail: "No acute findings. Heart size normal.", by: "Dr. Chen" }
+      ] },
+    { id: "P-1101", name: "Hannah Weiss", age: 41, doc: 0, start: "09:30", status: "scheduled", phone: "555-0158", allergy: "None known", records: [] },
+    { id: "P-1071", name: "Peter Lindqvist", age: 67, doc: 0, start: "10:30", status: "scheduled", phone: "555-0120", allergy: "Latex",
+      records: [
+        { date: "2026-11-20", cat: "CT scan", title: "CT abdomen", detail: "Small liver lesion, follow-up in 3 months.", by: "Dr. Chen" },
+        { date: "2026-11-20", cat: "Lab result", title: "HbA1c", detail: "7.4%. Diabetes review needed.", by: "Dr. Chen" }
+      ] },
+    { id: "P-1057", name: "Samir Haddad", age: 38, doc: 1, start: "09:30", status: "with", phone: "555-0177", allergy: "None known", records: [] },
+    { id: "P-1088", name: "Aiko Tanaka", age: 45, doc: 1, start: "11:00", status: "scheduled", phone: "555-0163", allergy: "None known", records: [] },
+    { id: "P-1063", name: "Grace Okonkwo", age: 29, doc: 2, start: "10:00", status: "done", phone: "555-0109", allergy: "None known", records: [] },
+    { id: "P-1094", name: "Omar Farouk", age: 31, doc: 2, start: "11:30", status: "scheduled", phone: "555-0195", allergy: "None known", records: [] }
+  ];
+
+  const blocks = [
+    { doc: 0, start: "08:00", mins: 30, kind: "Other", title: "Clinic admin" },
+    { doc: 0, start: "11:00", mins: 60, kind: "Ward round", title: "Cardiology ward round" },
+    { doc: 0, start: "13:00", mins: 60, kind: "Surgery", title: "Knee arthroscopy, OR 3" }
+  ];
+  const meetings = [
+    { id: "M1", title: "Department review", from: "Dr. Patel", start: "14:00", mins: 45, state: "pending" },
+    { id: "M2", title: "Surgery planning: P. Lindqvist", from: "Dr. Novak", start: "12:30", mins: 30, state: "pending" },
+    { id: "M3", title: "Ward handover", from: "Ruth Adeyemi", start: "08:30", mins: 15, state: "pending" }
+  ];
+  // X-ray and CT requests from doctors (the only imaging the pharmacist sees)
+  const imaging = [
+    { id: "R1", pid: "P-1042", type: "Chest X-ray", from: 0, status: "requested" },
+    { id: "R2", pid: "P-1071", type: "CT abdomen", from: 0, status: "requested" },
+    { id: "R3", pid: "P-1088", type: "CT head", from: 1, status: "requested" }
+  ];
+  const stock = [
+    { name: "Amoxicillin 500 mg", batch: "AM-2291", exp: "2027-01-15", qty: 42, low: true },
+    { name: "Salbutamol inhaler", batch: "SB-0744", exp: "2026-12-20", qty: 18, low: true },
+    { name: "Paracetamol 500 mg", batch: "PC-3308", exp: "2028-03-30", qty: 920, low: false }
+  ];
+  // Billing charges: the only thing the billing role sees
+  const charges = [
+    { id: "C1", date: "2026-12-01", pid: "P-1042", item: "Consultation", amount: 85, status: "Unpaid" },
+    { id: "C2", date: "2026-11-12", pid: "P-1042", item: "Prescription (amlodipine)", amount: 40, status: "Unpaid" },
+    { id: "C3", date: "2026-11-20", pid: "P-1071", item: "CT abdomen", amount: 310, status: "Unpaid" },
+    { id: "C4", date: "2026-12-01", pid: "P-1063", item: "Consultation", amount: 120, status: "Paid" },
+    { id: "C5", date: "2026-12-01", pid: "P-1057", item: "Annual review", amount: 85, status: "Unpaid" }
+  ];
+
+  const log = [
+    { t: "08:12", who: "Dr. Chen", kind: "chart", event: "Block added", detail: "Clinic admin, 08:00", status: "Done", cls: "done" },
+    { t: "07:55", who: "Dr. Novak", kind: "meeting", event: "Request sent", detail: "Surgery planning, 12:30", status: "Pending", cls: "pending" }
+  ];
+
+  // State
+  let role = "doctor", view = "chart", selectedId = "P-1042", docView = ME;
+  let statusFilter = "all", logFilter = "all", notifOpen = false, recTarget = null;
+  const cfg = () => ROLES[role];
+  const isDoctor = () => role === "doctor";
+  const visiblePatients = () => patients.filter(p => !isDoctor() || p.doc === ME);
+  const viewDoc = () => isDoctor() ? ME : docView;
+  const pname = id => patients.find(p => p.id === id)?.name ?? id;
+  const doctorName = p => p.doc === null || p.doc === undefined ? "Not booked" : doctors[p.doc];
+  const balance = c => c.status === "Paid" ? 0 : c.amount;
+
+  const toast = (msg, undo) => {
+    const t = document.createElement("div");
+    t.className = "toast";
+    t.innerHTML = `<span>${esc(msg)}</span>` + (undo ? `<button type="button">Undo</button>` : "");
+    if (undo) t.querySelector("button").onclick = () => { undo(); t.remove(); };
+    $("#toasts").append(t);
+    setTimeout(() => t.remove(), 5000);
+  };
+  const addLog = entry => { log.unshift(entry); renderLog(0); };
+
+  // Work chart items for one doctor
+  function chartItems(d) {
+    const appts = patients.filter(p => p.doc === d && p.start).map(p => ({
+      kind: "Appointment", title: p.name, start: toMin(p.start), mins: +$("#appt-len").value, pid: p.id, status: p.status
+    }));
+    const others = blocks.filter(b => b.doc === d).map(b => ({ ...b, start: toMin(b.start) }));
+    const accepted = meetings.filter(m => m.state === "accepted" && d === ME).map(m => ({ kind: "Meeting", title: m.title, start: toMin(m.start), mins: m.mins }));
+    return [...appts, ...others, ...accepted].sort((a, b) => a.start - b.start);
+  }
+  const busy = (d, start, mins) => chartItems(d).some(o => o.start < start + mins && start < o.start + o.mins);
+  const kindClass = k => ({ Surgery: "surgery", "Ward round": "ward", Meeting: "meeting", Other: "other" }[k] ?? "");
+
+  // Layout per role
+  function applyLayout() {
+    const c = cfg();
+    $("#left-pane").hidden = !c.left;
+    $("#right-pane").hidden = !c.right;
+    $("#ws").classList.toggle("solo", !c.left && !c.right);
+    // Doctor: patient record in the center, work chart on the right
+    $("#ws").classList.toggle("swap", role === "doctor");
+    $("#bell").hidden = !c.bell;
+    $("#new-pt").hidden = !c.newPatient;
+  }
+  function renderSeg() {
+    const views = cfg().views;
+    if (!views.includes(view)) view = views[0];
+    $("#view-wrap").hidden = views.length < 2;
+    $("#view").innerHTML = views.map(v => `<button aria-pressed="${v === view}" data-v="${v}">${VIEW_LABEL[v]}</button>`).join("");
+  }
+  $("#view").addEventListener("click", e => {
+    const b = e.target.closest("[data-v]"); if (!b) return;
+    view = b.dataset.v; renderAll();
+  });
+
+  // Left: patients
+  function renderLeft() {
+    if (!cfg().left) return;
+    $("#left-meta").textContent = isDoctor() ? "My patients" : "All patients";
+    const q = $("#q").value.trim().toLowerCase();
+    const rows = visiblePatients().filter(p =>
+      (statusFilter === "all" || p.status === statusFilter) &&
+      (!q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)));
+    $("#list").innerHTML = rows.length ? rows.map(p => `
+      <button class="item" role="option" aria-selected="${p.id === selectedId}" data-id="${p.id}">
+        <span class="dot ${["waiting", "with", "done"].includes(p.status) ? p.status : ""}"></span>
+        <span><span class="title">${esc(p.name)}</span><br><span class="meta">${p.id} · ${esc(doctorName(p))}</span></span>
+        <span class="time num">${p.start ?? "—"}</span>
+      </button>`).join("") : `<div class="empty">No patients match. Clear the search or the filter.</div>`;
+  }
+  $("#pchips").addEventListener("click", e => {
+    const b = e.target.closest("[data-f]"); if (!b) return;
+    statusFilter = b.dataset.f;
+    $$("#pchips .chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+    renderLeft();
+  });
+  $("#list").addEventListener("click", e => {
+    const item = e.target.closest("[data-id]"); if (!item) return;
+    selectedId = item.dataset.id; renderAll();
+  });
+  $("#q").addEventListener("input", renderLeft);
+
+  // Center
+  function renderCenter() {
+    $("[data-title]").textContent = VIEW_LABEL[view];
+    const isChart = view === "chart", isDocs = view === "doctors";
+    $("[data-sub]").textContent = {
+      chart: `${doctors[viewDoc()]} · ${weekdayLabel()} · Appointments take ${$("#appt-len").value} min`,
+      doctors: "Tap a free time to book an appointment",
+      pharmacy: "Medicine stock and X-ray or CT requests from doctors",
+      billing: "Charges by patient. Mark paid when settled."
+    }[view];
+    $("#doc-wrap").hidden = !isChart || isDoctor();
+    $("#len-wrap").hidden = !isChart;
+    $("#add-block").hidden = !(isChart && isDoctor());
+    $("#new-appt").hidden = !isDocs;
+    $("#canvas").classList.toggle("plain", !isChart);
+    $("#doc-sel").value = String(viewDoc());
+    $("#canvas").innerHTML =
+      isChart ? renderChart(viewDoc()) :
+      isDocs ? renderDoctors() :
+      view === "pharmacy" ? renderPharmacy() : renderBilling();
+  }
+  function renderChart(d) {
+    const items = chartItems(d);
+    const avail = $("#canvas").clientHeight - 32;
+    const PX = avail > 100 ? avail / (E - S) : 1.5;
+    const height = (E - S) * PX;
+    let html = `<div class="chart" style="height:${height}px">`;
+    for (let h = 8; h <= 15; h++) {
+      const y = (h * 60 - S) * PX;
+      html += `<div class="hline" style="top:${y}px"></div><div class="hlabel" style="top:${y}px">${pad(h)}:00</div>`;
+    }
+    items.forEach((b, i) => {
+      const top = (b.start - S) * PX;
+      const h = Math.max(b.mins * PX - 4, 26);
+      const conflict = items.some((o, j) => j !== i && o.start < b.start + b.mins && b.start < o.start + o.mins);
+      const cls = b.kind === "Appointment" ? (b.status === "waiting" ? "waiting" : b.status === "done" ? "done" : "") : kindClass(b.kind);
+      const attr = b.kind === "Appointment" ? `data-pid="${b.pid}" role="button" tabindex="0"` : "";
+      html += `<div class="block ${cls} ${conflict ? "conflict" : ""}" style="top:${top + 2}px;height:${h}px" ${attr}>
+        <strong>${esc(b.title)}</strong><small>${fromMin(b.start)}–${fromMin(b.start + b.mins)} · ${esc(b.kind)}</small></div>`;
+    });
+    html += `</div>`;
+    return html;
+  }
+  function renderDoctors() {
+    return `<div class="doc-list">` + doctors.map((name, d) => {
+      const booked = patients.filter(p => p.doc === d && p.start).length;
+      const free = [];
+      for (let t = S; t <= E - 30; t += 30) if (!busy(d, t, 30)) free.push(fromMin(t));
+      return `<div class="doc-card">
+        <div class="row-between">
+          <div><strong>${name}</strong><div class="muted" style="font-size:12px">${depts[d]} · ${booked} booked today</div></div>
+          <span class="pill ${free.length ? "done" : "waiting"}">${free.length ? free.length + " free" : "Full"}</span>
+        </div>
+        <div class="slot-grid">${free.length ? free.map(t => `<button class="slot-btn" data-book-doc="${d}" data-book-time="${t}">${t}</button>`).join("") : `<span class="muted" style="font-size:12px">No free time today</span>`}</div>
+      </div>`;
+    }).join("") + `</div>`;
+  }
+  function renderPharmacy() {
+    return `<div class="section-title">Medicine stock</div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th class="r">Quantity</th><th>Status</th></tr></thead><tbody>` +
+      stock.map(s => `<tr><td><strong>${esc(s.name)}</strong></td><td class="num muted">${s.batch}</td><td class="num">${s.exp}</td>
+        <td class="r num">${s.qty}</td><td><span class="pill ${s.low ? "low" : "ok"}">${s.low ? "Low stock" : "In stock"}</span></td></tr>`).join("") +
+      `</tbody></table></div>
+      <div class="section-title" style="margin-top:16px">X-ray and CT requests</div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Patient</th><th>Request</th><th>From</th><th>Status</th><th></th></tr></thead><tbody>` +
+      imaging.map(r => `<tr><td>${esc(pname(r.pid))}</td><td>${esc(r.type)}</td><td>${doctors[r.from]}</td>
+        <td><span class="pill ${r.status === "done" ? "done" : "requested"}">${r.status === "done" ? "Done" : "Requested"}</span></td>
+        <td class="r">${r.status === "done" ? "" : `<button class="btn sm" data-img="${r.id}">Mark done</button>`}</td></tr>`).join("") +
+      `</tbody></table></div>`;
+  }
+  function renderBilling() {
+    const unpaid = charges.reduce((s, c) => s + balance(c), 0);
+    return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Patient</th><th>Charge</th><th class="r">Amount</th><th>Status</th><th></th></tr></thead><tbody>` +
+      charges.map(c => `<tr><td class="num">${dayLabel(c.date)}</td><td>${esc(pname(c.pid))}</td><td>${esc(c.item)}</td>
+        <td class="r num">${money(c.amount)}</td><td><span class="pill ${c.status === "Paid" ? "paid" : "unpaid"}">${c.status}</span></td>
+        <td class="r">${c.status === "Paid" ? "" : `<button class="btn sm" data-pay="${c.id}">Mark paid</button>`}</td></tr>`).join("") +
+      `</tbody><tfoot><tr><td colspan="3">Total unpaid</td><td class="r num">${money(unpaid)}</td><td colspan="2"></td></tr></tfoot></table></div>`;
+  }
+  $("#doc-sel").innerHTML = doctors.map((d, i) => `<option value="${i}">${d}</option>`).join("");
+  $("#doc-sel").addEventListener("change", e => { docView = +e.target.value; renderAll(); });
+  $("#appt-len").addEventListener("change", renderAll);
+  $("#new-appt").onclick = () => openAppt();
+
+  $("#canvas").addEventListener("click", e => {
+    const pidEl = e.target.closest("[data-pid]");
+    if (pidEl) { selectedId = pidEl.dataset.pid; renderAll(); return; }
+    const slot = e.target.closest("[data-book-doc]");
+    if (slot) { openAppt(null, +slot.dataset.bookDoc, slot.dataset.bookTime); return; }
+    const img = e.target.closest("[data-img]");
+    if (img) {
+      const r = imaging.find(x => x.id === img.dataset.img); const prev = r.status;
+      r.status = "done";
+      addLog({ t: nowHHMM(), who: cfg().actor, kind: "patient", event: "Request done", detail: `${r.type}, ${pname(r.pid)}`, status: "Done", cls: "done" });
+      renderAll();
+      toast(`${r.type} marked done`, () => { r.status = prev; renderAll(); });
+      return;
+    }
+    const pay = e.target.closest("[data-pay]");
+    if (pay) {
+      const c = charges.find(x => x.id === pay.dataset.pay); const prev = c.status;
+      c.status = "Paid";
+      addLog({ t: nowHHMM(), who: cfg().actor, kind: "billing", event: "Charge paid", detail: `${c.item}, ${money(c.amount)}`, status: "Done", cls: "done" });
+      renderAll();
+      toast(`${money(c.amount)} paid for ${c.item}`, () => { c.status = prev; renderAll(); });
+    }
+  });
+  $("#canvas").addEventListener("keydown", e => {
+    if (e.key === "Enter") { const b = e.target.closest("[data-pid]"); if (b) { selectedId = b.dataset.pid; renderAll(); } }
+  });
+
+  // Right: doctor record
+  function renderRecord() {
+    const p = patients.find(x => x.id === selectedId);
+    const pill = $("#rec-pill");
+    if (!p || !visiblePatients().includes(p)) {
+      pill.hidden = true;
+      $("#record").innerHTML = `<div class="empty">Select a patient to see the full record and add entries.</div>`;
+      return;
+    }
+    pill.hidden = false; pill.className = "pill " + p.status; pill.textContent = STATUS[p.status];
+    const sorted = [...p.records].sort((a, b) => b.date.localeCompare(a.date));
+    const groups = {};
+    sorted.forEach(r => { (groups[r.date] ||= []).push(r); });
+    const timeline = Object.keys(groups).length ? Object.keys(groups).map(date => `
+      <div class="day">
+        <div class="day-head">${dayLabel(date)}</div>
+        ${groups[date].map(r => `
+          <div class="entry ${r.fresh ? "flash" : ""}">
+            <div class="top"><strong>${esc(r.title)}</strong><span class="pill info">${esc(r.cat)}</span></div>
+            <p>${esc(r.detail)}</p>
+            <div class="by">Added by ${esc(r.by)}</div>
+          </div>`).join("")}
+      </div>`).join("") : `<div class="empty">No entries yet. Add the first report or prescription.</div>`;
+    $("#record").innerHTML = `
+      <div><h1>${esc(p.name)}</h1><div class="muted num" style="font-size:13px">${p.id} · ${p.age} years · ${esc(doctorName(p))}</div></div>
+      <dl class="kv" style="margin:0">
+        <div><dt>Phone</dt><dd class="num">${esc(p.phone)}</dd></div>
+        <div><dt>Allergies</dt><dd>${esc(p.allergy)}</dd></div>
+        <div><dt>Appointment</dt><dd class="num">${p.start ?? "None"}</dd></div>
+        <div><dt>Status</dt><dd>${STATUS[p.status]}</dd></div>
+      </dl>
+      <div class="actions">
+        <button class="btn primary" id="add-rec">+ Add entry</button>
+        ${isDoctor() && p.status === "waiting" ? `<button class="btn" id="mark-done">Mark visit done</button>` : ""}
+      </div>
+      <div class="muted" style="font-size:12px;margin-top:-4px">Timeline, newest first</div>
+      ${timeline}`;
+    $("#add-rec").onclick = () => openRecord(p);
+    if ($("#mark-done")) $("#mark-done").onclick = () => {
+      const prev = p.status; p.status = "done";
+      addLog({ t: nowHHMM(), who: "Dr. Chen", kind: "record", event: "Visit done", detail: p.name, status: "Done", cls: "done" });
+      renderAll();
+      toast(`${p.name}: visit marked done`, () => { p.status = prev; renderAll(); });
+    };
+  }
+
+  // Right: receptionist patient information (no clinical history)
+  function renderInfo() {
+    const p = patients.find(x => x.id === selectedId);
+    const pill = $("#rec-pill");
+    if (!p) {
+      pill.hidden = true;
+      $("#record").innerHTML = `<div class="empty">Select a patient to see their information.</div>`;
+      return;
+    }
+    pill.hidden = false; pill.className = "pill " + p.status; pill.textContent = STATUS[p.status];
+    $("#record").innerHTML = `
+      <div><h1>${esc(p.name)}</h1><div class="muted num" style="font-size:13px">${p.id} · ${p.age} years</div></div>
+      <dl class="kv" style="margin:0">
+        <div><dt>Phone</dt><dd class="num">${esc(p.phone)}</dd></div>
+        <div><dt>Allergies</dt><dd>${esc(p.allergy)}</dd></div>
+        <div><dt>Doctor</dt><dd>${esc(doctorName(p))}</dd></div>
+        <div><dt>Next appointment</dt><dd class="num">${p.start ?? "None"}</dd></div>
+      </dl>
+      <div class="actions"><button class="btn primary" id="book-for">+ New appointment</button></div>`;
+    $("#book-for").onclick = () => openAppt(p.id);
+  }
+  function renderRight() {
+    const c = cfg();
+    if (!c.right) return;
+    $("#rec-h").textContent = c.rightMode === "info" ? "Patient information" : "Patient record";
+    if (c.rightMode === "info") renderInfo(); else renderRecord();
+  }
+
+  // Dialogs: doctor record entry
+  function openRecord(p) {
+    recTarget = p;
+    $("#rec-for").textContent = `For ${p.name} (${p.id})`;
+    $("#r-date").value = DAY; $("#r-title").value = ""; $("#r-detail").value = "";
+    $("#rec-dialog").showModal();
+    $("#r-title").focus();
+  }
+  $("#rec-form").addEventListener("submit", e => {
+    if (e.submitter && e.submitter.value === "cancel") return;
+    e.preventDefault();
+    const title = $("#r-title").value.trim();
+    if (!title) { toast("Add a title first"); return; }
+    const entry = { date: $("#r-date").value, cat: $("#r-cat").value, title, detail: $("#r-detail").value.trim() || "No details.", by: "Dr. Chen", fresh: true };
+    recTarget.records.push(entry);
+    $("#rec-dialog").close();
+    addLog({ t: nowHHMM(), who: "Dr. Chen", kind: "record", event: "Entry added", detail: `${entry.cat}: ${title}, ${dayLabel(entry.date)}`, status: "Done", cls: "done" });
+    renderAll();
+    toast(`${entry.cat} added to ${recTarget.name}`, () => { recTarget.records.splice(recTarget.records.indexOf(entry), 1); renderAll(); });
+  });
+
+  // Dialogs: doctor work chart block
+  $("#add-block").onclick = () => {
+    $("#k-start").innerHTML = Array.from({ length: 15 }, (_, i) => fromMin(S + i * 30)).filter(t => toMin(t) < E)
+      .map(t => `<option value="${t}">${t}</option>`).join("");
+    $("#k-title").value = "";
+    $("#blk-dialog").showModal();
+    $("#k-title").focus();
+  };
+  $("#blk-form").addEventListener("submit", e => {
+    if (e.submitter && e.submitter.value === "cancel") return;
+    e.preventDefault();
+    const title = $("#k-title").value.trim();
+    if (!title) { toast("Add a title first"); return; }
+    const b = { doc: ME, start: $("#k-start").value, mins: +$("#k-mins").value, kind: $("#k-kind").value, title };
+    blocks.push(b);
+    $("#blk-dialog").close();
+    addLog({ t: nowHHMM(), who: "Dr. Chen", kind: "chart", event: "Block added", detail: `${b.kind}: ${title}, ${b.start}`, status: "Done", cls: "done" });
+    renderAll();
+    toast(`${b.kind} added at ${b.start}`, () => { blocks.splice(blocks.indexOf(b), 1); renderAll(); });
+  });
+
+  // Dialogs: receptionist registers a patient
+  $("#new-pt").onclick = () => {
+    $("#p-name").value = ""; $("#p-age").value = ""; $("#p-phone").value = "";
+    $("#pt-dialog").showModal();
+    $("#p-name").focus();
+  };
+  $("#pt-form").addEventListener("submit", e => {
+    if (e.submitter && e.submitter.value === "cancel") return;
+    e.preventDefault();
+    const name = $("#p-name").value.trim();
+    const age = +$("#p-age").value;
+    if (!name || !age) { toast("Name and age are required"); return; }
+    const id = "P-" + (1200 + patients.length);
+    const p = { id, name, age, doc: null, start: null, status: "unbooked", phone: $("#p-phone").value.trim() || "Not given", allergy: $("#p-allergy").value, records: [] };
+    patients.push(p);
+    $("#pt-dialog").close();
+    selectedId = id;
+    addLog({ t: nowHHMM(), who: cfg().actor, kind: "patient", event: "Patient registered", detail: `${name}, ${id}`, status: "Done", cls: "done" });
+    renderAll();
+    toast(`${name} registered`, () => { patients.splice(patients.indexOf(p), 1); if (selectedId === id) selectedId = null; renderAll(); });
+  });
+
+  // Dialogs: receptionist creates an appointment
+  function openAppt(pid = null, d = 0, time = null) {
+    $("#a-patient").innerHTML = patients.map(p => `<option value="${p.id}" ${p.id === (pid ?? selectedId) ? "selected" : ""}>${esc(p.name)} (${p.id})</option>`).join("");
+    $("#a-doctor").innerHTML = doctors.map((n, i) => `<option value="${i}" ${i === d ? "selected" : ""}>${n}</option>`).join("");
+    $("#a-doctor").onchange = () => renderApptTimes();
+    renderApptTimes(time);
+    $("#appt-dialog").showModal();
+  }
+  function renderApptTimes(preferred) {
+    const d = +$("#a-doctor").value;
+    const free = [];
+    for (let t = S; t <= E - 30; t += 30) if (!busy(d, t, 30)) free.push(fromMin(t));
+    $("#a-time").innerHTML = free.length
+      ? free.map(t => `<option ${t === preferred ? "selected" : ""}>${t}</option>`).join("")
+      : `<option value="">No free time</option>`;
+  }
+  $("#appt-form").addEventListener("submit", e => {
+    if (e.submitter && e.submitter.value === "cancel") return;
+    e.preventDefault();
+    const p = patients.find(x => x.id === $("#a-patient").value);
+    const d = +$("#a-doctor").value; const t = $("#a-time").value;
+    if (!p || !t) { toast("Pick a free time first"); return; }
+    if (busy(d, toMin(t), 30)) { toast("That time was just taken"); renderApptTimes(); return; }
+    const prev = { doc: p.doc, start: p.start, status: p.status };
+    p.doc = d; p.start = t; p.status = "scheduled";
+    $("#appt-dialog").close();
+    selectedId = p.id;
+    addLog({ t: nowHHMM(), who: cfg().actor, kind: "patient", event: "Appointment booked", detail: `${p.name} with ${doctors[d]}, ${t}`, status: "Done", cls: "done" });
+    renderAll();
+    toast(`Booked ${p.name} with ${doctors[d]} at ${t}`, () => { Object.assign(p, prev); renderAll(); });
+  });
+
+  // Notification bell (doctor): meeting requests, one at a time
+  function updateBell(n) {
+    const badge = $("#bell-n");
+    badge.hidden = !n; badge.textContent = n;
+    $("#bell").setAttribute("aria-expanded", String(notifOpen));
+  }
+  function renderPopup() {
+    const pend = meetings.filter(m => m.state === "pending");
+    const pop = $("#req-pop");
+    updateBell(pend.length);
+    if (!pend.length || !cfg().bell) { pop.hidden = true; pop.innerHTML = ""; return; }
+    const m = pend[0];
+    pop.hidden = !notifOpen;
+    pop.innerHTML = `
+      <span class="label-small" style="margin:0">Meeting request${pend.length > 1 ? ` · 1 of ${pend.length}` : ""}</span>
+      <strong>${esc(m.title)}</strong>
+      <div class="muted" style="font-size:12px">From ${esc(m.from)} · ${m.start}, ${m.mins} min</div>
+      <div class="actions"><button class="btn sm primary" data-accept="${m.id}">Accept</button><button class="btn sm" data-reject="${m.id}">Reject</button></div>`;
+  }
+  $("#bell").onclick = () => { notifOpen = !notifOpen; renderPopup(); };
+  $("#req-pop").addEventListener("click", e => {
+    const acc = e.target.closest("[data-accept]");
+    if (acc) return decide(acc.dataset.accept, "accepted");
+    const rej = e.target.closest("[data-reject]");
+    if (rej) return decide(rej.dataset.reject, "rejected");
+  });
+  function decide(id, state) {
+    const m = meetings.find(x => x.id === id); const prev = m.state;
+    m.state = state;
+    const block = state === "accepted" ? { doc: ME, start: m.start, mins: m.mins, kind: "Meeting", title: m.title } : null;
+    if (block) blocks.push(block);
+    addLog({ t: nowHHMM(), who: "Dr. Chen", kind: "meeting", event: state === "accepted" ? "Accepted" : "Rejected", detail: `${m.title}, ${m.start}`, status: state === "accepted" ? "Done" : "Rejected", cls: state === "accepted" ? "done" : "rejected" });
+    renderAll();
+    toast(`${m.title} ${state}`, () => {
+      m.state = prev;
+      if (block) blocks.splice(blocks.indexOf(block), 1);
+      renderAll();
+    });
+  }
+
+  // Log
+  function renderLog(flashIndex = -1) {
+    const rows = log.filter(l => logFilter === "all" || l.kind === logFilter);
+    $("#log").innerHTML = rows.map((l, i) => `
+      <tr class="${i === flashIndex ? "flash" : ""}">
+        <td class="num">${l.t}</td><td>${esc(l.who)}</td><td>${esc(l.event)}</td><td>${esc(l.detail)}</td>
+        <td><span class="pill ${l.cls}">${l.status}</span></td></tr>`).join("");
+  }
+  $("#log-filter").addEventListener("change", e => { logFilter = e.target.value; renderLog(); });
+
+  // Role switch, theme, shortcuts
+  $("#role").addEventListener("change", e => {
+    role = e.target.value;
+    view = cfg().views[0];
+    selectedId = visiblePatients()[0]?.id ?? null;
+    statusFilter = "all";
+    $$("#pchips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === "all"));
+    renderAll();
+  });
+  $("#theme").onclick = () => {
+    const root = document.documentElement;
+    const isDark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = isDark ? "light" : "dark";
+  };
+  addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#q").focus(); }
+  });
+
+  function renderAll() {
+    applyLayout();
+    renderSeg();
+    renderLeft();
+    renderCenter();
+    renderRight();
+    renderPopup();
+  }
+  $("#role").value = "doctor";
+  renderAll();
+  renderLog();
+  addEventListener("resize", renderCenter);
+})();
+</script>
+</body>
+</html>
